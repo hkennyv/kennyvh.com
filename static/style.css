@@ -1,0 +1,6 @@
+/* Keep the original green look of kennyvh.com on the Terminal theme. */
+:root {
+  --accent: #78e2a0;
+  --background: #1f222a;
+  --foreground: #ffffff;
+}
