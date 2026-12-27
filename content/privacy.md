@@ -8,58 +8,26 @@ tags:
 
 _Last updated: December 27, 2026_
 
-This policy covers kennyvh.com and my private blog at blog.kennyvh.com. I'm
-Kenny Huynh, and I run both. You can reach me at
-[me@kennyvh.com](mailto:me@kennyvh.com).
+This is my personal site. I don't track you, and I don't sell or share anything.
 
-## Summary
+## Signing in with Google
 
-- kennyvh.com is a public personal site. I don't run analytics or advertising on
-  it.
-- blog.kennyvh.com is private and only for me and people I invite. You sign in
-  with Google. I only use your email address to decide whether you may read it.
-- I don't sell your data, share it for advertising, or use it for anything else.
+Part of my site is a private blog that you sign in to with Google. When you do,
+I get your email address, name and profile picture from Google. That's all: I
+can't see your Gmail, Drive, contacts or any other Google data.
 
-## kennyvh.com (this site)
+I only use your email to check that you're on my list of people allowed to read
+the blog. I don't use it for anything else, and I don't sell it or share it with
+anyone. The sign-in itself is handled by Cloudflare, under
+[their privacy policy](https://www.cloudflare.com/privacypolicy/).
 
-I don't use analytics, advertising or tracking cookies on this site, and the
-pages don't load third-party scripts. It is hosted on Cloudflare, which may keep
-standard server logs (such as IP address, browser and requested page) for
-security and operation. Cloudflare's own privacy policy applies to that
-processing.
+## Everything else
 
-## blog.kennyvh.com (private blog)
+No analytics, ads or tracking cookies. Cloudflare hosts this site and may keep
+ordinary server logs.
 
-Access to the blog is restricted. The blog is protected with Cloudflare Access,
-and visitors sign in with Google.
+## Questions or removal
 
-**What I receive.** When you sign in with Google, the sign-in app requests only
-basic profile information: your email address, name and profile picture. It does
-not request access to your Gmail, Drive, Calendar, contacts or any other Google
-data.
-
-**How it is used.** I use your email address only to check it against the list
-of people allowed to read the blog. I don't use your name or picture for
-anything. I don't build profiles, send you email, or contact you through this
-sign-in.
-
-**Where it goes.** The sign-in is handled by Cloudflare Access, which processes
-your email address and records authentication logs and a session cookie so you
-stay signed in. I don't copy this information into my own database. Google's and
-Cloudflare's privacy policies apply to their handling of your data.
-
-**Sharing and selling.** I don't sell your information or share it with anyone
-else, except the service providers named above that process it to run the sign-in.
-
-## Your choices
-
-- You can stop using the blog at any time.
-- You can remove the sign-in app's access to your Google account at
-  <https://myaccount.google.com/permissions>.
-- To ask what I have about you, or to ask me to remove your email from the
-  allowed list and any records I can control, email me at
-  [me@kennyvh.com](mailto:me@kennyvh.com).
-
-## Changes
-
-If I change this policy, I'll update the date at the top of this page.
+You can revoke the sign-in's access any time at
+<https://myaccount.google.com/permissions>. To be removed from the list, or to
+ask anything else, email [me@kennyvh.com](mailto:me@kennyvh.com).
