@@ -1,119 +1,100 @@
-<p align="center">
-  <a href="https://www.kennyvh.com/"><img alt="netlify" src="https://img.shields.io/netlify/a1d39bd7-cb99-4836-84c7-faf67832905f"></a>
-  <a href="https://github.com/hkennyv/kennyvh.com/actions?query=workflow%3ABuild"><img alt="build" src="https://img.shields.io/github/workflow/status/hkennyv/kennyvh.com/Build?label=build"></a>
-  <a href="https://github.com/hkennyv/kennyvh.com/actions?query=workflow%3AFormat"><img alt="format" src="https://img.shields.io/github/workflow/status/hkennyv/kennyvh.com/Format?label=format"></a>
-</p>
-
 # kennyvh.com
 
 ## Overview
 
-My personal site & blog :), made using my
-[NextJS terminal theme port](https://github.com/hkennyv/next-theme-terminal) of
-the popular [Terminal Hugo theme](https://github.com/panr/hugo-theme-terminal).
+My personal site and blog, at <https://kennyvh.com>. It is a static site built
+with [Hugo](https://gohugo.io) and the
+[Terminal](https://github.com/panr/hugo-theme-terminal) theme (a git submodule
+pinned to a release tag), served by a Cloudflare Worker as static assets.
 
-This repostiory was forked from the NextJS terminal theme port and may contain
-some changes that aren't present in the [upstream](https://github.com/hkennyv/next-theme-terminal)
-like a CMS or changes to certain routes' index pages. However, the majority of
-the theme remains the same as the upstream.
+There is no JavaScript toolchain: no `package.json`, no `node_modules`, no
+build step beyond `hugo`.
 
-The live site can be viewed here: <https://kennyvh.com>
-
-## Usage
-
-To get started, you'll need:
-
-- [node.js](https://nodejs.org/en/download/) >= 12.0
-- [yarn](https://yarnpkg.com/) >= 1.0
-- [git](https://git-scm.com/)
-
-### Cloning the repository
-
-Clone the repository to your local machine using the following command:
+## Layout
 
 ```
-git clone https://github.com/hkennyv/kennyvh.com.git
+content/            pages and posts (Markdown)
+  _index.md         home page
+  about.md          /about/
+  contact.md        /contact/
+  privacy.md        /privacy/ (linked from the Google OAuth consent screen)
+  posts/            blog posts, served at /posts/<filename>/
+static/             served as-is: images/uploads/, favicons, style.css
+notebooks/          Jupyter notebook(s) used by posts; not published
+themes/hugo-theme-terminal/   theme (git submodule)
+hugo.toml           site config and menu
+wrangler.jsonc      Cloudflare Worker config
+.tool-versions      pinned Hugo version
 ```
 
-### Install dependencies
+`static/style.css` overrides the theme's colors to keep the site's original
+green look.
 
-Install dependencies using `yarn`:
+## Local development
 
-```
-yarn install
-```
+```sh
+git clone --recurse-submodules git@github.com:hkennyv/kennyvh.com.git
+# or, in an existing clone: git submodule update --init
 
-### Running a dev server
-
-You can see all the features the dev server includes [here](https://nextjs.org/docs).
-Use the following command to start the dev server:
-
-```
-yarn dev
+hugo server -D                        # dev server with drafts, http://localhost:1313
+hugo new content posts/my-post.md     # new post
+hugo --minify                         # production build into ./public
 ```
 
-### Publishing the site
+Posts keep their filename as the URL, so name them like
+`posts/2026-12-27-my-post.md` to get `/posts/2026-12-27-my-post/`. Put images in
+`static/images/uploads/` and reference them as `/images/uploads/<name>`.
 
-It's highly recommended to use [Netlify](https://www.netlify.com/) to host
-this site due to their excellent support for Next.js (and it's free)!
+Hugo is pinned in `.tool-versions`. Keep it in sync with the `HUGO_VERSION`
+build variable in Cloudflare (see below).
 
-### Deploying static pages (recommended)
+## Deploy
 
-You can export your application to static HTML, which can be served without
-a node.js server required. This is preferred for this site:
+Pushing to `main` deploys the site. Cloudflare Workers Builds clones the repo
+(including the theme submodule), builds it, and uploads `./public` as the static
+assets of the Worker `kennyvh-com`.
 
-```
-yarn build && yarn export
-```
+Worker build settings (Workers & Pages -> the Worker -> Settings -> Builds):
 
-This generates an `out/` directory that can be served by any static site page
-host or CDN.
+- Build command: `hugo --minify`
+- Deploy command: `npx wrangler deploy`
+- Build variable: `HUGO_VERSION=0.173.2`
 
-#### Deploying with a custom server
+`wrangler.jsonc` configures the Worker:
 
-To deploy the site, you can use the following build command:
+- `assets.directory = ./public`, the Hugo output.
+- `assets.not_found_handling = 404-page`, so unknown paths return the theme's
+  `404.html` (status 404) instead of an empty response.
+- `workers_dev = false` and `preview_urls = false`, so the only address is the
+  custom domain below.
 
-```
-yarn build
-```
+### Custom domain
 
-This will build the application in the `.next/` folder. Then use the following
-command to start a node.js server that serves both statically generated and
-server-side generated pages:
+Attach the domain in the Cloudflare dashboard, not in `wrangler.jsonc`: Worker
+-> Settings -> Domains & Routes -> Add -> Custom domain -> `kennyvh.com`.
+Cloudflare creates the DNS record and certificate. Repeat for
+`www.kennyvh.com` if you want `www` to work. (The `kennyvh.com` zone is on
+Cloudflare DNS, with Google Workspace mail records that must stay as they are:
+MX, SPF and the DKIM TXT record, all DNS only.)
 
-```
-yarn start
-```
+### Private blog
 
-For more details on deployment, see the [Next.js docs](https://nextjs.org/docs/deployment).
+The private blog at `blog.kennyvh.com` is a separate repo and Worker
+(`hkennyv/blog.kennyvh.com`) behind Cloudflare Access. This site hosts the public
+`/privacy/` page that its Google sign-in links to.
 
-### Keeping up to date with the theme
+## Updating the theme
 
-This site theme is inspired by [panr/hugo-theme-terminal](https://github.com/panr/hugo-theme-terminal).
-I ported this theme (with permission, of course) to a React/Next.JS theme,
-[hkennyv/next-theme-terminal](https://github.com/hkennyv/next-theme-terminal).
-
-I try my best to keep the NextJS theme in sync with the hugo theme, so the
-recommended way to keep your theme up to date is to add the theme repository
-as another remote that you can merge into your site.
-
-**Adding a new remote, `theme`**
-
-```
-git remote add theme git@github.com:hkennyv/next-theme-terminal.git
-```
-
-**Updating the theme**
-
-```
-git pull theme main
+```sh
+git -C themes/hugo-theme-terminal fetch --tags
+git -C themes/hugo-theme-terminal checkout <new-tag>
+hugo --minify          # check it still builds
+git add themes/hugo-theme-terminal && git commit
 ```
 
-**NOTE:** If you've changed any of the theme files, there may be merge
-conflicts you will need to resolve to move forward.
+## History
 
-## License
-
-Copyright © 2019-2020 Radosław Kozieł ([@panr](https://twitter.com/panr)) and Kenny Huynh ([@hkennyv](https://github.com/hkennyv)).
-
-The theme is released under the MIT License. Check the [original theme license](https://github.com/hkennyv/next-theme-terminal/blob/master/LICENSE) for additional licensing information.
+This site was previously a Next.js app (a port of the Terminal theme) hosted on
+Netlify with Netlify CMS. It was rewritten as a Hugo site on Cloudflare Workers
+with all posts, pages and images preserved at the same URLs. The CMS admin was
+removed; posts are edited as Markdown files in git.

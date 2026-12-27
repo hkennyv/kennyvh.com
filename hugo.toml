@@ -1,0 +1,44 @@
+baseURL = "https://kennyvh.com/"
+theme = "hugo-theme-terminal"
+title = "kennyvh"
+copyright = "Kenny Huynh"
+enableRobotsTXT = true
+
+pagination.pagerSize = 5
+
+[params]
+  contentTypeName = "posts"
+  showMenuItems = 4
+  fullWidthTheme = false
+  centerTheme = false
+  subtitle = "kenny huynh"
+  keywords = "kennyvh, khuynh, kenny huynh, blog"
+  menuMore = "Show more"
+  readMore = "Read more"
+  readOtherPosts = "Read other posts"
+
+  [params.logo]
+    logoText = "me@kennyvh.com"
+    logoHomeLink = "/"
+
+[menu]
+  [[menu.main]]
+    identifier = "about"
+    name = "/about"
+    url = "/about/"
+    weight = 1
+  [[menu.main]]
+    identifier = "blog"
+    name = "/blog"
+    url = "/posts/"
+    weight = 2
+  [[menu.main]]
+    identifier = "contact"
+    name = "/contact"
+    url = "/contact/"
+    weight = 3
+  [[menu.main]]
+    identifier = "privacy"
+    name = "/privacy"
+    url = "/privacy/"
+    weight = 4
