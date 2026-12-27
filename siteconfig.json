@@ -6,7 +6,7 @@
   "homepage": "https://github.com/hkennyv/next-theme-terminal",
   "params": {
     "themeColor": "green",
-    "showMenuItems": 3,
+    "showMenuItems": 4,
     "fullWidthTheme": false,
     "centerTheme": false
   },
@@ -29,6 +29,11 @@
       "identifier": "contact",
       "name": "/contact",
       "url": "/contact"
+    },
+    {
+      "identifier": "privacy",
+      "name": "/privacy",
+      "url": "/privacy"
     }
   ]
 }
